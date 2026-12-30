@@ -832,7 +832,7 @@ async function play(t,w,id,end){
   node=AC.createBufferSource();node.buffer=S.rate<1?stretch(b,S.rate):b;node.connect(AC.destination);node.onended=end;node.start()}
 function speak(list,mark){stop();wake();const id=run;let i=0;
   const next=async()=>{if(id!==run)return;mark?.(i<list.length?i:-1);if(i>=list.length)return;
-    const t=list[i++];if(!raw(t)){mark?.(-1);return noVoice()}
+    const t=list[i++];if(!raw(t)){mark?.(-1);return window.AUDIO?toast('لا يوجد تسجيل لهذه العبارة.'):noVoice()}
     const end=()=>setTimeout(next,list.length>1?350:0);
     for(let k=0;k<3;k++){const w=(way+k)%3;try{await play(t,w,id,end);if(id===run)way=w;return}catch(e){if(id!==run)return}}
     mark?.(-1);noVoice()};next()}
@@ -955,7 +955,7 @@ const A={
  jump(v){PI=(PI+ +v+U.r.length)%U.r.length;listen()},
  rate(v,b){S.rate=+v;save();press(b);if(on)listen()},
  rep(v,b){S.rep=+v;save();press(b);if(on)listen()},
- trial(){speak(['English is all around us.'])},
+ trial(){speak([U.r[0][0]])},
 one(v,b){const t=b.closest('.s').nextElementSibling;t.hidden=!t.hidden;b.setAttribute('aria-expanded',!t.hidden)},
  tr(v,b){tr=!tr;b.textContent=tr?'إخفاء كل الترجمة':'ترجمة النص كاملًا';b.setAttribute('aria-pressed',tr);app.querySelectorAll('.tb').forEach(x=>{x.closest('.s').nextElementSibling.hidden=!tr;x.setAttribute('aria-expanded',tr)})},
  rq(){const u=U;begin({title:'أسئلة الفهم',list:[0,1,2,3,4,5,6,7].map(i=>rq(u,i)),re:'rq'})},
